@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veteran Resume Tool — Free Beta</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111;
+      --dark: #1a1a1a;
+      --mid: #444;
+      --light: #888;
+      --border: #ddd;
+      --bg: #fafafa;
+      --white: #fff;
+      --accent: #1a56db;
+      --accent-dark: #1245b0;
+      --green: #166534;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+    }
+
+    html { font-size: 18px; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--black);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3rem 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--dark);
+      color: var(--white);
+      padding: 1rem 0;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header .logo {
+      font-size: 0.85rem;
+      color: #aaa;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero .sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .cta-btn:hover { background: var(--accent-dark); }
+
+    .cta-note {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--light);
+    }
+
+    /* ── Free badge ── */
+    .free-badge {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Who it's for ── */
+    .who h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .who ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .who ul li {
+      padding: 0.45rem 0;
+      padding-left: 1.4rem;
+      position: relative;
+      color: var(--mid);
+    }
+
+    .who ul li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--light);
+    }
+
+    /* ── How it works ── */
+    .how h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      background: var(--dark);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .step-body strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-body p {
+      font-size: 0.92rem;
+      color: var(--mid);
+    }
+
+    /* ── Free tool callout ── */
+    .free-callout {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .free-callout h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.6rem;
+    }
+
+    .free-callout p {
+      font-size: 0.92rem;
+      color: var(--mid);
+      margin-bottom: 0;
+    }
+
+    /* ── CTA section ── */
+    .cta-section {
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-section p {
+      color: var(--mid);
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark);
+      color: #888;
+      font-size: 0.8rem;
+      padding: 1.5rem 0;
+    }
+
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    @media (max-width: 480px) {
+      footer .container { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="logo">Daybreak Labs</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <span class="free-badge">Free Beta</span>
+    <h1>Your military resume, translated into language civilian employers actually use.</h1>
+    <p class="sub">
+      A tool that rewrites your resume so it clears ATS filters and reads like
+      the civilian candidates recruiters are used to seeing.
+    </p>
+    <a
+      href="https://docs.google.com/forms/d/e/1FAIpQLSdpR9-Fyti3ytmn3PQqVJjVtyXC29gB5n7OaeD8XYa0EAdwjA/viewform"
+      class="cta-btn"
+      target="_blank"
+      rel="noopener"
+    >Apply for beta access</a>
+    <span class="cta-note">Free. Takes 5 minutes. No account required.</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="who">
+    <div class="container">
+      <h2>Who it's for</h2>
+      <ul>
+        <li>Any branch, any MOS, rate, or AFSC</li>
+        <li>Transitioning out or recently separated</li>
+        <li>Getting no callbacks despite solid experience</li>
+        <li>Tired of spending hours manually translating military language</li>
+        <li>Targeting civilian jobs in operations, logistics, tech, finance, or anything else</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Submit the intake form</strong>
+            <p>Paste your current resume and the job description you're targeting.
+               Plain text is fine — no formatting needed.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>We run the tool</strong>
+            <p>The tool rewrites your resume using civilian language, active voice,
+               and keywords from the job description. You'll receive the output via
+               email within 24 hours.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Tell us what worked (and what didn't)</strong>
+            <p>A short 7-question feedback form. No answer is wrong — "it missed
+               the mark" is exactly the kind of data that makes the tool better.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="free-callout">
+        <h2>This tool is free. That's not changing.</h2>
+        <p>
+          The basic veteran resume rewrite is a permanent free resource for the
+          community. We may offer specialized versions for specific sectors as paid
+          upgrades in the future, but the core tool will stay free.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Join the beta</h2>
+      <p>
+        We're running a limited beta to test quality before public launch.
+        Spots are first-come, first-served.
+        Beta testers receive a free lifetime license to whatever we build next.
+      </p>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSdpR9-Fyti3ytmn3PQqVJjVtyXC29gB5n7OaeD8XYa0EAdwjA/viewform"
+        class="cta-btn"
+        target="_blank"
+        rel="noopener"
+      >Apply for beta access</a>
+      <span class="cta-note">Free. Takes 5 minutes. No account required.</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>Daybreak Labs</span>
+    <span>Built for the veteran community.</span>
+  </div>
+</footer>
+
+</body>
+</html>
